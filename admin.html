@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Dashboard - Sahulat</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial}
+body{background:#f6f8fb}
+nav{background:white;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,0.08)}
+.logo{font-size:24px;font-weight:800;color:#0f7a55}
+.logo span{color:#ff7a00}
+nav a{margin-left:18px;text-decoration:none;color:#333;font-weight:600;font-size:14px}
+.btn{background:#0f7a55;color:white !important;padding:10px 18px;border-radius:25px}
+.wrap{padding:25px 5%}
+.wrap h2{color:#0f7a55;margin-bottom:18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:15px;margin-bottom:20px}
+.card{background:white;padding:20px;border-radius:16px;box-shadow:0 4px 15px rgba(0,0,0,0.06);text-align:center}
+.card b{font-size:28px;color:#0f7a55;display:block}
+.card span{font-size:13px;color:#666}
+.table-box{background:white;padding:20px;border-radius:16px;box-shadow:0 4px 15px rgba(0,0,0,0.06)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:12px;text-align:left;border-bottom:1px solid #eee}
+th{color:#0f7a55}
+.status{background:#eaf6f0;color:#0f7a55;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:700}
+button{background:#ff7a00;color:white;border:none;padding:10px 18px;border-radius:10px;font-weight:700;margin-top:15px;cursor:pointer}
+</style>
+</head>
+<body>
+<nav>
+<div class="logo">Sahulat<span>.</span></div>
+<div><a href="index.html">Home</a><a href="booking.html">Booking</a><a href="tracking.html">Tracking</a><a href="login.html" class="btn">Logout</a></div>
+</nav>
+
+<div class="wrap">
+<h2>Admin Dashboard 📊</h2>
+<div class="cards">
+<div class="card"><b>128</b><span>Total Bookings</span></div>
+<div class="card"><b>45</b><span>Active Providers</span></div>
+<div class="card"><b>Rs 95,000</b><span>Total Earnings</span></div>
+<div class="card"><b>4.8 ⭐</b><span>Average Rating</span></div>
+</div>
+
+<div class="table-box">
+<h3>Recent Bookings</h3><br>
+<table>
+<tr><th>ID</th><th>Customer</th><th>Service</th><th>Status</th></tr>
+<tr><td id="bid">SH-2026-2588</td><td id="cname">Yamna</td><td>Plumber</td><td><span class="status">Completed</span></td></tr>
+<tr><td>SH-2026-2587</td><td>Ahmed</td><td>Electrician</td><td><span class="status">On The Way</span></td></tr>
+<tr><td>SH-2026-2586</td><td>Fatima</td><td>Beauty</td><td><span class="status">In Progress</span></td></tr>
+</table>
+<button onclick="alert('Report Download Ho Gayi!')">Download Report</button>
+</div>
+</div>
+
+<script>
+let last=localStorage.getItem("lastBooking");
+if(last){
+let parts=last.split("|");
+document.getElementById("bid").innerText=parts[0];
+document.getElementById("cname").innerText=parts[2] || "Yamna";
+}
+</script>
+</body>
+</html>

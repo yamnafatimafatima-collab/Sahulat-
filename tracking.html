@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Live Tracking - Sahulat</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial}
+body{background:#f6f8fb}
+nav{background:white;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,0.08)}
+.logo{font-size:24px;font-weight:800;color:#0f7a55}
+.logo span{color:#ff7a00}
+nav a{margin-left:18px;text-decoration:none;color:#333;font-weight:600;font-size:14px}
+.btn{background:#0f7a55;color:white !important;padding:10px 18px;border-radius:25px}
+.box{max-width:480px;margin:30px auto;background:white;padding:28px;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,0.08);text-align:center}
+.box h2{color:#0f7a55;font-size:28px;margin-bottom:10px}
+.box p{color:#555;font-size:14px;margin:5px 0}
+.step{padding:14px;margin:10px 0;border-radius:12px;background:#f0f3f5;font-weight:700;color:#555}
+.step.active{background:#0f7a55;color:white}
+button{width:100%;background:#555;color:white;border:none;padding:14px;border-radius:12px;font-weight:800;font-size:15px;margin-top:15px;cursor:pointer}
+.back{display:block;margin-top:12px;color:#0f7a55;font-weight:700;text-decoration:none;font-size:14px}
+</style>
+</head>
+<body>
+<nav>
+<div class="logo">Sahulat<span>.</span></div>
+<div><a href="index.html">Home</a><a href="booking.html">Booking</a><a href="tracking.html">Tracking</a><a href="login.html" class="btn">Login</a></div>
+</nav>
+
+<div class="box">
+<h2>Live Tracking</h2>
+<p><b>Booking ID: <span id="bid">SH-2026-0001</span></b></p>
+<p id="info">Plumber - Ammar is coming</p>
+<div id="steps">
+<div class="step active">1. Requested ✅</div>
+<div class="step">2. Accepted</div>
+<div class="step">3. On The Way</div>
+<div class="step">4. In Progress</div>
+<div class="step">5. Completed</div>
+</div>
+<button onclick="next()">Next Status - Live Update</button>
+<a href="booking.html" class="back">← Back to Booking</a>
+<a href="index.html" class="back">Back to Home</a>
+</div>
+
+<script>
+let cur=0;
+let last=localStorage.getItem("lastBooking");
+if(last){document.getElementById("bid").innerText=last.split("|")[0]; document.getElementById("info").innerText=last;}
+function next(){
+let s=document.querySelectorAll(".step");
+if(cur < s.length-1){cur++; s[cur].classList.add("active"); s[cur].innerText=s[cur].innerText+" ✅";}
+else{alert("Service Completed! Shukriya!");}
+}
+</script>
+</body>
+</html>
